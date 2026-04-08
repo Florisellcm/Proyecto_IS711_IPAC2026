@@ -1,19 +1,15 @@
+import Permission from '../service/permission.js'
 
-import Permission from "../service/permission.js"
-
-export const hasPermission = async (req, res, next) => {
-
+export const hasPermission = (action) => {
+  return async (req, res, next) => {
     try {
-        // llamar al servicio 
-        req.permissions = await Permission.permissions(req.rol)
-        next()
-    } catch {
-        return res.json({
-            status: 'error',
-            "message": "acceso denegado"
-        })
+      const permissions = await Permission.permissions(req.rol)
+      if (!permissions.includes(action)) {
+        return res.status(403).json({ status: 'error', message: 'Acceso denegado' })
+      }
+      next()
+    } catch (e) {
+      return res.status(500).json({ status: 'error', message: 'Error al verificar permisos' })
     }
-
-
-
+  }
 }

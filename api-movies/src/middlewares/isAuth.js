@@ -1,29 +1,16 @@
-
 import jwt from 'jsonwebtoken'
 
-
 export const isAuth = (req, res, next) => {
-    //verificar si quien accede al recurso está autenticado
+  const { authorization } = req.headers
+  if (!authorization) return res.status(401).json({ status: 'error', message: 'Token requerido' })
 
-    const { authorization } = req.headers // Bearer ey1243.3242341.12rfrd423
-
-    const token = authorization.split(' ')[1]
-
-    try {
-        const { rol, username } = jwt.verify(token, process.env.JWT_SECRET_KEY)
-
-        //TODO: modificar la req
-
-        req.rol = rol
-        req.username = username
-
-        next()// permite el paso a la siguente parte del ciclo de vida de la peticion
-    }
-    catch {
-        return res.json({
-            status: 'error',
-            "message": "acceso denegado"
-        })
-    }
-
+  const token = authorization.split(' ')[1]
+  try {
+    const { rol, username } = jwt.verify(token, process.env.JWT_SECRET_KEY)
+    req.rol = rol
+    req.username = username
+    next()
+  } catch {
+    return res.status(401).json({ status: 'error', message: 'Token inválido o expirado' })
+  }
 }

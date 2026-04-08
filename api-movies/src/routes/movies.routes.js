@@ -1,15 +1,16 @@
-
 import { Router } from 'express'
-import { getAll, getById, create, update, deleteMovie } from '../controllers/movie.controller.js'
+import { getAll, getById, createMovie, updateMovie, deleteMovie } from '../controllers/movie.controller.js'
 import { isAuth } from '../middlewares/isAuth.js'
+import { hasPermission } from '../middlewares/hasPermission.js'
 
-const moviesRouter = Router()
+const router = Router()
 
-//definición de rutas Hijas
-moviesRouter.get('/', getAll)
-moviesRouter.get('/:id', getById)
-moviesRouter.post('/', create)
-moviesRouter.put('/:id', update)
-moviesRouter.delete('/:id', deleteMovie)
+router.use(isAuth)
 
-export default moviesRouter
+router.get('/', hasPermission('movie.read'), getAll)
+router.get('/:id', hasPermission('movie.read'), getById)
+router.post('/', hasPermission('movie.read'),createMovie)     // POST /movies
+router.put('/:id',hasPermission('movie.read'), updateMovie)   // PUT /movies/:id
+router.delete('/:id', hasPermission('movie.delete'), deleteMovie)
+
+export default router

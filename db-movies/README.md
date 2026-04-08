@@ -12,7 +12,8 @@ Este proyecto levanta un contenedor de MySQL 8.0 con una estructura de base de d
 2. Ejecuta el siguiente comando para construir y levantar el contenedor en segundo plano:
 
    ```bash
-   docker compose up -d
+   
+   
    ```
 
 3. Una vez que el contenedor esté corriendo, puedes conectarte a la base de datos usando las siguientes credenciales:
